@@ -227,72 +227,71 @@ function App() {
       </header>
 
       <main>
-        {/* HERO */}
-        <section id="home" className="hero section-container">
-          <div className="hero-content">
-          
-      <h1>
-              Halo, saya <br />
-              Muhammad Arief<span className="dot">.</span>
-            </h1>
+       
+{/* HERO */}
+<section id="home" className="hero section-container">
+  <div className="hero-content">
+    <h1>
+      Halo, saya <br />
+      Muhammad Arief<span className="dot">.</span>
+    </h1>
 
-            <p className="hero-role">Web developer & mahasiswa Teknologi Informasi</p>
+    <p className="hero-role">
+      Web developer & mahasiswa Teknologi Informasi
+    </p>
 
-            <p className="hero-description">
-              Saya mahasiswa Teknologi Informasi di Politeknik Negeri Padang
-              yang memiliki ketertarikan dalam pengembangan web, aplikasi,
-              dan teknologi digital. Saya senang belajar, mengeksplorasi
-              teknologi baru, serta membangun solusi melalui proyek nyata.
-            </p>
+    <p className="hero-description">
+      Saya mahasiswa Teknologi Informasi di Politeknik Negeri Padang
+      yang memiliki ketertarikan dalam pengembangan web, aplikasi,
+      dan teknologi digital. Saya senang belajar, mengeksplorasi
+      teknologi baru, serta membangun solusi melalui proyek nyata.
+    </p>
 
-            <div className="hero-actions">
-              <a href="#projects" className="button-primary">
-                Lihat proyek <span>↗</span>
-              </a>
-              <a href="#contact" className="button-secondary">
-                Hubungi saya
-              </a>
-            </div>
+    <div className="hero-actions">
+      <a href="#projects" className="button-primary">
+        Lihat proyek <span>↗</span>
+      </a>
+      <a href="#contact" className="button-secondary">
+        Hubungi saya
+      </a>
+    </div>
+  </div>
 
-            <dl className="hero-stats">
-              <div>
-                <dt>{pad(projects.length)}</dt>
-                <dd>Projects</dd>
-              </div>
-              <div>
-                <dt>{pad(skills.length)}</dt>
-                <dd>Technologies</dd>
-              </div>
-              <div>
-                <dt>{pad(certificates.length)}</dt>
-                <dd>Certificates</dd>
-              </div>
-            </dl>
-          </div>
+  <div className="hero-visual">
+    <div className="profile-frame">
+      <div className="profile-image">
+        <SafeImage
+          src="/profile.jpg"
+          alt="Foto Muhammad Arief"
+          fallback={<div className="profile-fallback">MA</div>}
+        />
+      </div>
 
-          <div className="hero-visual">
-            <div className="profile-frame">
-              <div className="profile-image">
-                <SafeImage
-                  src="/profile.jpg"
-                  alt="Foto Muhammad Arief"
-                  fallback={<div className="profile-fallback">MA</div>}
-                />
-              </div>
+      <div className="profile-caption">
+        <div>
+          <h3>Muhammad Arief</h3>
+          <p>Information Technology</p>
+        </div>
+        <span className="caption-icon">↗</span>
+      </div>
+    </div>
+  </div>
 
-              <div className="profile-caption">
-                <div>
-                  <h3>Muhammad Arief</h3>
-                  <p>Information Technology</p>
-                </div>
-                <span className="caption-icon">↗</span>
-              </div>
-            </div>
-
-
-            </div>
-          
-        </section>
+  <dl className="hero-stats">
+    <div>
+      <dt>{pad(projects.length)}</dt>
+      <dd>Projects</dd>
+    </div>
+    <div>
+      <dt>{pad(skills.length)}</dt>
+      <dd>Technologies</dd>
+    </div>
+    <div>
+      <dt>{pad(certificates.length)}</dt>
+      <dd>Certificates</dd>
+    </div>
+  </dl>
+</section>
 
         {/* ABOUT */}
         <section id="about" className="section section-muted">
