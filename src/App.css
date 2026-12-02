@@ -1483,7 +1483,8 @@ h1, h2, h3, p, dl, dd {
   .hero-visual {
     justify-self: center;
     width: min(340px, 100%);
-    margin-top: 32px;
+    /* Jauhkan kartu foto dari area layar pertama di HP */
+    margin-top: clamp(180px, 24vh, 240px);
   }
 
   .profile-frame {
