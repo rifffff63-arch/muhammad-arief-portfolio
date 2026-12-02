@@ -70,6 +70,17 @@ h1, h2, h3, p, dl, dd {
   color: #04202a;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .portfolio {
   min-height: 100vh;
   overflow-x: clip;
@@ -389,7 +400,7 @@ h1, h2, h3, p, dl, dd {
   z-index: 1;
   justify-self: center;
   width: min(380px, 100%);
-  animation: rise 0.8s 0.2s ease both;
+  /* Foto profil tetap diam, tanpa animasi masuk */
 }
 
 .profile-frame {
@@ -398,13 +409,7 @@ h1, h2, h3, p, dl, dd {
   border-radius: 28px;
   background: linear-gradient(145deg, rgba(34, 211, 238, 0.08), var(--surface) 55%);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.profile-frame:hover {
-  transform: translateY(-5px);
-  border-color: rgba(34, 211, 238, 0.42);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.32), 0 0 35px rgba(34, 211, 238, 0.06);
+  /* Tidak ada gerakan saat kartu foto disentuh atau di-hover */
 }
 
 .profile-image {
@@ -420,11 +425,6 @@ h1, h2, h3, p, dl, dd {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.6s ease;
-}
-
-.profile-frame:hover .profile-image img {
-  transform: scale(1.035);
 }
 
 .profile-fallback {
@@ -588,7 +588,7 @@ h1, h2, h3, p, dl, dd {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 44px;
 }
@@ -1154,40 +1154,234 @@ h1, h2, h3, p, dl, dd {
   transform: translateY(0);
 }
 
-/* Tablet */
-@media (max-width: 960px) {
+/* =====================================================
+   DESKTOP: 1025px ke atas
+   Layout lebar, hero dua kolom, project tiga kolom.
+===================================================== */
+@media (min-width: 1025px) {
+  .nav-links {
+    gap: 6px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
-    column-gap: 30px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    column-gap: clamp(42px, 5vw, 68px);
+  }
+}
+
+/* =====================================================
+   TABLET: 641px–1024px
+   Hero tetap dua kolom, kartu menjadi dua kolom,
+   navigasi diringkas agar muat.
+===================================================== */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .section-container,
+  .nav-container {
+    width: calc(100% - 56px);
+  }
+
+  .nav-container {
+    height: 70px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-links a {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+
+  .nav-contact {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero {
+    min-height: 780px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.75fr);
+    column-gap: 24px;
+    padding-top: 112px;
+    padding-bottom: 64px;
   }
 
   .hero h1 {
-    font-size: clamp(40px, 6vw, 60px);
+    font-size: clamp(38px, 5.1vw, 54px);
+    letter-spacing: -0.04em;
+  }
+
+  .hero-role {
+    font-size: clamp(16px, 2vw, 19px);
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .hero-actions .button-primary,
+  .hero-actions .button-secondary {
+    padding: 12px 15px;
+    font-size: 13px;
   }
 
   .hero-visual {
-    width: min(340px, 100%);
+    width: min(290px, 100%);
+  }
+
+  .profile-frame {
+    padding: 9px;
+    border-radius: 23px;
+  }
+
+  .profile-image {
+    border-radius: 16px;
+  }
+
+  .profile-caption h3 {
+    font-size: 16px;
+  }
+
+  .profile-caption p {
+    font-size: 12px;
+  }
+
+  .caption-icon {
+    display: none;
+  }
+
+  .hero-stats {
+    gap: clamp(14px, 2.5vw, 26px);
+    margin-top: 30px;
+    padding-top: 22px;
+  }
+
+  .hero-stats dt {
+    font-size: 27px;
+  }
+
+  .hero-stats dd {
+    font-size: 11px;
+  }
+
+  .section {
+    padding: 82px 0;
   }
 
   .about-grid {
-    gap: 30px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .about-description p {
+    font-size: 14px;
+  }
+
+  .about-information {
+    gap: 10px;
+  }
+
+  .info-card {
+    padding: 15px;
+  }
+
+  .info-card h3 {
+    font-size: 13px;
   }
 
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .projects-heading {
+    align-items: flex-end;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .project-content {
+    padding: 19px;
+  }
+
+  .project-content h3 {
+    font-size: 19px;
+  }
+
+  .project-description {
+    font-size: 13px;
   }
 
   .certificates-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  .nav-links a {
-    padding-inline: 9px;
+  .certificate-content {
+    padding: 18px;
+  }
+
+  .contact-box {
+    padding: 42px 32px;
+  }
+
+  .contact-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-item {
+    padding: 18px;
   }
 }
 
-/* Mobile */
-@media (max-width: 820px) {
+/* =====================================================
+   MOBILE: 640px ke bawah
+   Hero vertikal: perkenalan -> foto -> statistik.
+   Project/sertifikat/kontak memakai satu kolom.
+===================================================== */
+@media (max-width: 640px) {
+  .section-container,
+  .nav-container {
+    width: calc(100% - 36px);
+  }
+
+  .nav-container {
+    height: 68px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
   .menu-toggle {
     display: grid;
   }
@@ -1198,9 +1392,9 @@ h1, h2, h3, p, dl, dd {
 
   .nav-links {
     position: absolute;
-    top: 72px;
-    left: 20px;
-    right: 20px;
+    top: 68px;
+    left: 18px;
+    right: 18px;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -1210,6 +1404,7 @@ h1, h2, h3, p, dl, dd {
     border-radius: 16px;
     background: rgba(13, 22, 38, 0.98);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1226,10 +1421,11 @@ h1, h2, h3, p, dl, dd {
 
   .nav-links a {
     padding: 12px 14px;
+    font-size: 14px;
   }
 
-  /* Reorder the hero on mobile: intro -> profile -> stats.
-     No App.jsx data or content needs to be changed. */
+  /* CSS Grid places the flattened hero-content children individually.
+     This does not require changing App.jsx or any portfolio data. */
   .hero {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
@@ -1243,37 +1439,42 @@ h1, h2, h3, p, dl, dd {
     align-content: start;
     align-items: start;
     row-gap: 0;
-    padding-top: 116px;
-    padding-bottom: 64px;
+    padding-top: 112px;
+    padding-bottom: 58px;
   }
 
   .hero h1 {
     margin-top: 8px;
-    font-size: clamp(36px, 9.4vw, 54px);
+    font-size: clamp(35px, 9.3vw, 52px);
     line-height: 1.08;
     letter-spacing: -0.045em;
   }
 
+  .hero h1 .dot {
+    display: inline;
+  }
+
   .hero-role {
     margin-top: 14px;
-    font-size: clamp(17px, 4.8vw, 20px);
+    font-size: clamp(16px, 4.7vw, 19px);
     line-height: 1.5;
   }
 
   .hero-description {
     margin-top: 14px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.8;
   }
 
   .hero-actions {
     gap: 10px;
-    margin-top: 23px;
+    margin-top: 22px;
   }
 
   .hero-actions .button-primary,
   .hero-actions .button-secondary {
     flex: 1 1 140px;
+    justify-content: center;
     padding: 13px 12px;
     font-size: 14px;
     white-space: nowrap;
@@ -1282,7 +1483,7 @@ h1, h2, h3, p, dl, dd {
   .hero-visual {
     justify-self: center;
     width: min(340px, 100%);
-    margin-top: 34px;
+    margin-top: 32px;
   }
 
   .profile-frame {
@@ -1298,38 +1499,64 @@ h1, h2, h3, p, dl, dd {
     padding: 14px 6px 5px;
   }
 
-  .hero-stats {
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    margin-top: 30px;
-    padding-top: 23px;
+  .profile-caption h3 {
+    font-size: 17px;
   }
 
-  .hero-stats dt {
-    font-size: clamp(25px, 8vw, 32px);
-  }
-
-  .hero-stats dd {
+  .profile-caption p {
     font-size: 12px;
   }
 
+  /* Hilangkan panah dekoratif di kartu foto pada layar kecil. */
+  .caption-icon {
+    display: none;
+  }
+
+  .hero-stats {
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+
+  .hero-stats > div {
+    min-width: 0;
+  }
+
+  .hero-stats dt {
+    font-size: clamp(24px, 7.8vw, 31px);
+  }
+
+  .hero-stats dd {
+    font-size: 11px;
+  }
+
   .section {
-    padding: 72px 0;
+    padding: 68px 0;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+
+  .section-subtitle {
+    font-size: 14px;
   }
 
   .about-grid,
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-grid {
-    gap: 28px;
+    gap: 26px;
     margin-top: 30px;
   }
 
   .about-description p {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.85;
   }
 
   .about-information {
@@ -1338,11 +1565,15 @@ h1, h2, h3, p, dl, dd {
   }
 
   .info-card {
-    padding: 16px;
+    padding: 15px;
+  }
+
+  .info-card span {
+    font-size: 12px;
   }
 
   .info-card h3 {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .skills-grid {
@@ -1352,31 +1583,45 @@ h1, h2, h3, p, dl, dd {
   }
 
   .skill-card {
-    padding: 17px;
+    min-height: 0;
+    padding: 16px;
   }
 
   .skill-card h3 {
     font-size: 15px;
   }
 
+  .skill-card p {
+    font-size: 11px;
+  }
+
   .projects-heading {
     align-items: flex-start;
     flex-direction: column;
+    gap: 16px;
   }
 
   .project-counter {
     text-align: left;
   }
 
+  .project-counter strong {
+    font-size: 42px;
+  }
+
   .projects-grid,
   .certificates-grid {
-    gap: 18px;
-    margin-top: 30px;
+    gap: 17px;
+    margin-top: 28px;
+  }
+
+  .project-image {
+    aspect-ratio: 16 / 10;
   }
 
   .project-content,
   .certificate-content {
-    padding: 19px;
+    padding: 18px;
   }
 
   .project-content h3 {
@@ -1384,15 +1629,27 @@ h1, h2, h3, p, dl, dd {
   }
 
   .project-description {
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .technology-list {
+    gap: 7px;
+  }
+
+  .technology-list span {
+    font-size: 11px;
   }
 
   .certificates-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .certificate-thumb {
     height: 190px;
+  }
+
+  .certificate-content h3 {
+    font-size: 17px;
   }
 
   .image-view-button {
@@ -1401,26 +1658,35 @@ h1, h2, h3, p, dl, dd {
   }
 
   .contact-box {
-    padding: 28px 20px;
-    border-radius: 20px;
+    padding: 27px 19px;
+    border-radius: 21px;
   }
 
   .contact-box h2 {
-    font-size: clamp(27px, 8vw, 36px);
+    font-size: clamp(27px, 7.8vw, 35px);
+  }
+
+  .contact-box > p:not(.eyebrow) {
+    font-size: 14px;
   }
 
   .contact-actions {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
   }
 
   .contact-item {
-    padding: 19px;
+    padding: 18px;
+  }
+
+  .contact-item strong {
+    font-size: 16px;
   }
 
   .footer-content {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
   }
 
   .overlay {
@@ -1434,7 +1700,7 @@ h1, h2, h3, p, dl, dd {
 
   .modal-header,
   .modal-footer {
-    padding: 14px;
+    padding: 13px;
   }
 
   .modal-header h3 {
@@ -1442,11 +1708,11 @@ h1, h2, h3, p, dl, dd {
   }
 
   .certificate-preview {
-    height: min(480px, 60dvh);
+    height: min(460px, 58dvh);
   }
 
   .gallery-main {
-    height: min(400px, 52dvh);
+    height: min(380px, 50dvh);
   }
 
   .modal-footer {
@@ -1455,15 +1721,15 @@ h1, h2, h3, p, dl, dd {
   }
 }
 
-/* Small phones */
+/* Extra small phones */
 @media (max-width: 380px) {
   .section-container,
   .nav-container {
-    width: calc(100% - 32px);
+    width: calc(100% - 30px);
   }
 
   .hero {
-    padding-top: 108px;
+    padding-top: 104px;
   }
 
   .hero h1 {
@@ -1481,15 +1747,19 @@ h1, h2, h3, p, dl, dd {
   }
 
   .hero-stats {
-    gap: 8px;
+    gap: 7px;
+  }
+
+  .hero-stats dt {
+    font-size: 24px;
   }
 
   .hero-stats dd {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .about-information {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1513,7 +1783,48 @@ h1, h2, h3, p, dl, dd {
     transform: none;
   }
 }
-/* Hilangkan ikon panah pada foto profil */
+
+
+/* Panah dekoratif pada kartu foto tidak diperlukan. */
 .caption-icon {
   display: none !important;
+}
+
+
+/* =====================================================
+   FORCE STATIC PROFILE PHOTO
+   Matikan seluruh motion pada area foto profil saja.
+   Animasi bagian portfolio lain tetap berjalan.
+===================================================== */
+.hero-visual,
+.hero-visual *,
+.hero-visual *::before,
+.hero-visual *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+  scroll-behavior: auto !important;
+  will-change: auto !important;
+}
+
+.hero-visual:hover,
+.hero-visual:active,
+.hero-visual:focus,
+.hero-visual *:hover,
+.hero-visual *:active,
+.hero-visual *:focus {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: none !important;
+}
+
+.hero-visual .profile-image img {
+  object-fit: cover;
+  object-position: center top;
 }
