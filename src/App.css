@@ -1434,8 +1434,8 @@ h1, h2, h3, p, dl, dd {
       "role"
       "description"
       "actions"
-      "visual"
-      "stats";
+      "stats"
+      "visual";
     align-content: start;
     align-items: start;
     row-gap: 0;
